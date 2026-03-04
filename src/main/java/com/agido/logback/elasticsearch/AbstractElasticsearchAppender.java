@@ -1,11 +1,7 @@
 package com.agido.logback.elasticsearch;
 
 import ch.qos.logback.core.UnsynchronizedAppenderBase;
-import com.agido.logback.elasticsearch.config.Authentication;
-import com.agido.logback.elasticsearch.config.ElasticsearchProperties;
-import com.agido.logback.elasticsearch.config.HttpRequestHeaders;
-import com.agido.logback.elasticsearch.config.Settings;
-import com.agido.logback.elasticsearch.config.Operation;
+import com.agido.logback.elasticsearch.config.*;
 import com.agido.logback.elasticsearch.util.ErrorReporter;
 
 import java.io.IOException;

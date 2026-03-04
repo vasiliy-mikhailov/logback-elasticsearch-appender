@@ -9,6 +9,13 @@ Info
 ====
 This project is a fork of internetitem/logback-elasticsearch-appender, which was last committed in 2017. I decided to fork the project and detach it to continue development. Bugfixes and urgent PR were brought together in this project.
 
+Breaking Change
+====
+Starting with version **3.1.0**, the minimum supported Java version is **Java 11**.
+
+Earlier versions of this project supported Java 8. Due to the use of newer language features and dependencies, Java 11 is now required to build and run the project.
+
+Users who still rely on Java 8 should continue using the **3.0.x** release line.
 
 Usage
 =====
@@ -20,7 +27,7 @@ In your `pom.xml` (or equivalent), add:
         <groupId>com.agido</groupId>
         <artifactId>logback-elasticsearch-appender</artifactId>
         <version>3.0.11</version>
-     </dependency>
+     </dependency>****
 
 In your `logback.xml`:
 

@@ -1,3 +1,6 @@
+v.3.1.0
+* Minimum Java version is 11
+
 v.3.0.19
 * Performance: Lock-free event queue + Batch size tuning with drain-first optimization
 * bump com.fasterxml.jackson.core to 2.18.6
