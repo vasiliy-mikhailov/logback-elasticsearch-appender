@@ -1,5 +1,7 @@
 v.3.1.0
-* Minimum Java version is 11
+* Minimum Java version is 21
+* updated all depencies to newest one
+* modification for new dependiecies and dependency path changes
 
 v.3.0.19
 * Performance: Lock-free event queue + Batch size tuning with drain-first optimization

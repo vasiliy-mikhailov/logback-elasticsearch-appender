@@ -50,12 +50,12 @@ public class ClassicElasticsearchPublisher extends AbstractElasticsearchPublishe
         }
 
         if (settings.isIncludeKvp()) {
-          final List<KeyValuePair> kvps = event.getKeyValuePairs() != null ? event.getKeyValuePairs() : Collections.emptyList();
-          for (KeyValuePair kvp : kvps) {
-            if (kvp != null) {
-              gen.writeObjectField(kvp.key, kvp.value);
+            final List<KeyValuePair> kvps = event.getKeyValuePairs() != null ? event.getKeyValuePairs() : Collections.emptyList();
+            for (KeyValuePair kvp : kvps) {
+                if (kvp != null) {
+                    gen.writeObjectField(kvp.key, kvp.value);
+                }
             }
-          }
         }
     }
 }

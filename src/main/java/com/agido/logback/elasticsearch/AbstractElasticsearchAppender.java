@@ -8,6 +8,20 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+/**
+ * Base implementation for Elasticsearch appenders.
+ *
+ * <p>This class integrates Logback with Elasticsearch by delegating the
+ * serialization and transport of log events to an {@link AbstractElasticsearchPublisher}.
+ * Concrete implementations define how events are transformed before being
+ * published to Elasticsearch.</p>
+ *
+ * <p>The appender manages configuration such as connection settings,
+ * batching, authentication and error reporting.</p>
+ *
+ * @param <T> the Logback event type
+ */
+
 public abstract class AbstractElasticsearchAppender<T> extends UnsynchronizedAppenderBase<T> {
 
     protected Settings settings;
@@ -139,6 +153,7 @@ public abstract class AbstractElasticsearchAppender<T> extends UnsynchronizedApp
     public void setRawJsonMessage(boolean rawJsonMessage) {
         settings.setRawJsonMessage(rawJsonMessage);
     }
+
     public void setTimestampFormat(String timestampFormat) {
         settings.setTimestampFormat(timestampFormat);
     }
@@ -167,18 +182,18 @@ public abstract class AbstractElasticsearchAppender<T> extends UnsynchronizedApp
         settings.setAutoStackTraceLevel(level);
     }
 
-    public void setOperation( String operation ) {
-        settings.setOperation( Operation.of( operation )
+    public void setOperation(String operation) {
+        settings.setOperation(Operation.of(operation)
                 .orElseGet(
-                    () -> {
-                        addWarn( "Invalid value provided for [operation] setting, assuming create" );
-                        return Operation.create;
-                    } )
-            );
+                        () -> {
+                            addWarn("Invalid value provided for [operation] setting, assuming create");
+                            return Operation.create;
+                        })
+        );
     }
 
     public void setIncludeKvp(boolean includeKvp) {
-      settings.setIncludeKvp(includeKvp);
+        settings.setIncludeKvp(includeKvp);
     }
 
     public void setMaxBatchSize(int maxBatchSize) {

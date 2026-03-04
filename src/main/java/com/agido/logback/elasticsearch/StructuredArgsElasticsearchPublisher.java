@@ -13,54 +13,80 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 
 public class StructuredArgsElasticsearchPublisher extends ClassicElasticsearchPublisher {
-    private String keyPrefix;
-    private Field field;
-    private ErrorReporter errorReporter;
 
-    public StructuredArgsElasticsearchPublisher(Context context, ErrorReporter errorReporter, Settings settings, ElasticsearchProperties properties,
+    private final String keyPrefix;
+    private final Field field;
+    private final ErrorReporter errorReporter;
+
+    public StructuredArgsElasticsearchPublisher(Context context,
+                                                ErrorReporter errorReporter,
+                                                Settings settings,
+                                                ElasticsearchProperties properties,
                                                 HttpRequestHeaders headers) throws IOException {
-        super(context, errorReporter, settings, properties, headers);
 
+        super(context, errorReporter, settings, properties, headers);
         this.errorReporter = errorReporter;
 
-        keyPrefix = "";
+        String prefix = "";
         if (settings != null && settings.getKeyPrefix() != null) {
-            keyPrefix = settings.getKeyPrefix();
+            prefix = settings.getKeyPrefix();
         }
+        this.keyPrefix = prefix;
 
+        Field tmp = null;
         try {
-            field = ObjectAppendingMarker.class.getDeclaredField("object");
-            field.setAccessible(true);
+            tmp = ObjectAppendingMarker.class.getDeclaredField("fieldValue");
+            tmp.setAccessible(true);
         } catch (NoSuchFieldException e) {
-            // message will be logged without object
             errorReporter.logError("error in logging with object serialization", e);
         }
+        this.field = tmp;
     }
 
+    @Override
     protected void serializeCommonFields(JsonGenerator gen, ILoggingEvent event) throws IOException {
         super.serializeCommonFields(gen, event);
 
-        if (event.getArgumentArray() != null) {
-            Object[] eventArgs = event.getArgumentArray();
-            for (Object eventArg : eventArgs) {
-                if (eventArg instanceof ObjectAppendingMarker) {
-                    ObjectAppendingMarker marker = (ObjectAppendingMarker) eventArg;
-                    if (field != null && settings != null && settings.isObjectSerialization() &&
-                            marker.getFieldValue().toString().contains("@")) {
-                        try {
-                            Object obj = field.get(marker);
-                            if (obj != null) {
-                                gen.writeObjectField(keyPrefix + marker.getFieldName(), obj);
-                            }
-                        } catch (IllegalAccessException e) {
-                            // message will be logged without object
-                            errorReporter.logError("error in logging with object serialization", e);
-                        }
-                    } else
-                        gen.writeObjectField(keyPrefix + marker.getFieldName(), marker.getFieldValue());
+        if (event.getArgumentArray() == null) {
+            return;
+        }
+
+        for (Object eventArg : event.getArgumentArray()) {
+
+            if (!(eventArg instanceof ObjectAppendingMarker marker)) {
+                continue;
+            }
+
+            Object value = null;
+
+            if (field != null) {
+                try {
+                    value = field.get(marker);
+                } catch (IllegalAccessException ignored) {
                 }
+            }
+
+            if (value == null) {
+                value = marker.toString();
+            }
+
+            if (field != null
+                    && settings != null
+                    && settings.isObjectSerialization()
+                    && value.toString().contains("@")) {
+
+                try {
+                    Object obj = field.get(marker);
+                    if (obj != null) {
+                        gen.writeObjectField(keyPrefix + marker.getFieldName(), obj);
+                    }
+                } catch (IllegalAccessException e) {
+                    errorReporter.logError("error in logging with object serialization", e);
+                }
+
+            } else {
+                gen.writeObjectField(keyPrefix + marker.getFieldName(), value);
             }
         }
     }
-
 }

@@ -42,7 +42,7 @@ public class BasicAuthenticationTest {
     public void should_fallback_to_url_credentials_when_username_password_not_set() throws Exception {
         // Given: URL with URL-encoded special characters (legacy mode)
         URL testUrl = new URL("http://user:p%40ss%E2%82%ACw%C3%B6rd%23123@localhost:9200");
-        
+
         HttpURLConnection mockConnection = mock(HttpURLConnection.class);
         when(mockConnection.getURL()).thenReturn(testUrl);
 

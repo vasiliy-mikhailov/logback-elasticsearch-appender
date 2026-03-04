@@ -50,7 +50,7 @@ public class Settings {
         return type;
     }
 
-    public void setOperation( Operation operation ) {
+    public void setOperation(Operation operation) {
         this.operation = operation;
     }
 
@@ -218,11 +218,11 @@ public class Settings {
     }
 
     public boolean isIncludeKvp() {
-      return includeKvp;
+        return includeKvp;
     }
 
     public void setIncludeKvp(boolean includeKvp) {
-      this.includeKvp = includeKvp;
+        this.includeKvp = includeKvp;
     }
 
     public int getMaxBatchSize() {

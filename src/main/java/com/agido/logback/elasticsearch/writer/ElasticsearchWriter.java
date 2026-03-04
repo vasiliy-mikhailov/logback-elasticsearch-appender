@@ -58,7 +58,7 @@ public class ElasticsearchWriter implements SafeWriter {
             return;
         }
 
-        HttpURLConnection urlConnection = null; 
+        HttpURLConnection urlConnection = null;
         try {
             urlConnection = (HttpURLConnection) (settings.getUrl().openConnection());
             urlConnection.setDoInput(true);
@@ -93,7 +93,7 @@ public class ElasticsearchWriter implements SafeWriter {
                     }
                 }
             } else {
-                String data = slurpErrors(urlConnection); 
+                String data = slurpErrors(urlConnection);
                 if (rc >= 400 && rc < 500) {
                     errorReporter.logInfo("Send queue cleared - drop log messages due to http 4xx error.");
                     sendBuffer.setLength(0);

@@ -339,8 +339,8 @@ public class ConcurrentPublisherTest {
         private final Set<String> processedMessages;
 
         public TestPublisher(Context context, ErrorReporter errorReporter, Settings settings,
-                           ElasticsearchProperties properties, HttpRequestHeaders headers,
-                           AtomicInteger processedCount, Set<String> processedMessages) throws IOException {
+                             ElasticsearchProperties properties, HttpRequestHeaders headers,
+                             AtomicInteger processedCount, Set<String> processedMessages) throws IOException {
             super(context, errorReporter, settings, properties, headers);
             this.processedCount = processedCount;
             this.processedMessages = processedMessages;
@@ -348,7 +348,7 @@ public class ConcurrentPublisherTest {
 
         @Override
         protected ElasticsearchOutputAggregator configureOutputAggregator(Settings settings,
-                ErrorReporter errorReporter, HttpRequestHeaders httpRequestHeaders) {
+                                                                          ErrorReporter errorReporter, HttpRequestHeaders httpRequestHeaders) {
             ElasticsearchOutputAggregator aggregator = new ElasticsearchOutputAggregator(settings, errorReporter);
             // Add a dummy writer so hasOutputs() returns true
             aggregator.addWriter(new SafeWriter() {
